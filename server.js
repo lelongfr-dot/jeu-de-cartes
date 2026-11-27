@@ -19,7 +19,13 @@ const BOT_NAMES = ['Bot 1', 'Bot 2', 'Bot 3', 'Bot 4'];
 
 const app = express();
 app.get('/engine.js', (req, res) => res.sendFile(path.join(__dirname, 'engine.js')));
-app.use(express.static(path.join(__dirname, 'public')));
+// La page du jeu est cherchée dans le dossier public/, ou à la racine si les fichiers y ont été envoyés directement
+const fs = require('fs');
+const PUB = fs.existsSync(path.join(__dirname, 'public', 'index.html')) ? path.join(__dirname, 'public') : __dirname;
+const PUBLIC_FILES = ['index.html', 'manifest.webmanifest', 'sw.js', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png', 'apple-touch-icon.png'];
+app.get('/', (req, res) => res.sendFile(path.join(PUB, 'index.html')));
+app.get('/:file', (req, res, next) => PUBLIC_FILES.includes(req.params.file) ? res.sendFile(path.join(PUB, req.params.file)) : next());
+if (!fs.existsSync(path.join(PUB, 'index.html'))) console.warn('ATTENTION : index.html introuvable (ni dans public/, ni à la racine).');
 app.get('/health', (req, res) => res.send('ok'));
 const server = http.createServer(app);
 const io = new Server(server);
