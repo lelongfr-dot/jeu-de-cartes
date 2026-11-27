@@ -1,0 +1,9 @@
+{
+  "name": "jeu-de-cartes-en-ligne",
+  "version": "1.0.0",
+  "description": "Jeu de cartes à 4 joueurs en ligne, avec bots pour les places libres",
+  "main": "server.js",
+  "scripts": { "start": "node server.js" },
+  "engines": { "node": ">=18" },
+  "dependencies": { "express": "^4.21.2", "socket.io": "^4.8.1" }
+}
